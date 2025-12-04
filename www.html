@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Café Smart Billing System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        text-align: center;
+    }
+
+    h1 {
+        background-color: #5b1b1b;   /* Dark Maroon */
+        color: white;
+        padding: 15px;
+        margin: 0;
+    }
+
+    .container {
+        width: 80%;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    .item-box {
+        display: inline-block;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 10px;
+        width: 180px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+    }
+
+    input[type="number"], input[type="text"] {
+        width: 120px;
+        padding: 8px;
+        margin-top: 8px;
+        border: 1px solid gray;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background-color: #5b1b1b;
+        color: white;
+    }
+
+    button:hover {
+        background-color: #7d2a2a;
+    }
+
+    #totalAmount {
+        font-size: 25px;
+        font-weight: bold;
+        color: #5b1b1b;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>PREMIUM CAFÉ SMART BILLING SYSTEM</h1>
+
+<div class="container">
+
+    <div class="item-box">
+        <h3>☕ Coffee</h3>
+        <p>₹50</p>
+        <input type="number" id="coffeeQty" placeholder="Qty">
+    </div>
+
+    <div class="item-box">
+        <h3>🍔 Burger</h3>
+        <p>₹80</p>
+        <input type="number" id="burgerQty" placeholder="Qty">
+    </div>
+
+    <div class="item-box">
+        <h3>🍟 Fries</h3>
+        <p>₹40</p>
+        <input type="number" id="friesQty" placeholder="Qty">
+    </div>
+
+    <div class="item-box">
+        <h3>🍕 Pizza</h3>
+        <p>₹120</p>
+        <input type="number" id="pizzaQty" placeholder="Qty">
+    </div>
+
+    <br><br>
+
+    <label><b>Discount Code:</b></label><br>
+    <input type="text" id="discountCode" placeholder="Enter SAVE10">
+    <button onclick="applyDiscount()">Apply Discount</button>
+
+    <br><br><br>
+
+    <button onclick="generateBill()">GENERATE FINAL BILL</button>
+
+    <h2>Final Total Amount: ₹ <span id="totalAmount">0</span></h2>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+let discountValue = 0;
+
+function applyDiscount() {
+    let code = document.getElementById("discountCode").value;
+
+    if (code === "SAVE10") {
+        discountValue = 10;
+        alert("10% Discount Applied!");
+    } else {
+        discountValue = 0;
+        alert("Invalid Discount Code");
+    }
+}
+
+function generateBill() {
+    const coffeePrice = 50;
+    const burgerPrice = 80;
+    const friesPrice = 40;
+    const pizzaPrice = 120;
+
+    let coffeeQty = Number(document.getElementById("coffeeQty").value);
+    let burgerQty = Number(document.getElementById("burgerQty").value);
+    let friesQty = Number(document.getElementById("friesQty").value);
+    let pizzaQty = Number(document.getElementById("pizzaQty").value);
+
+    let total =
+        coffeeQty * coffeePrice +
+        burgerQty * burgerPrice +
+        friesQty * friesPrice +
+        pizzaQty * pizzaPrice;
+
+    if (discountValue > 0) {
+        total = total - (total * discountValue) / 100;
+    }
+
+    document.getElementById("totalAmount").innerHTML = total;
+}
+</script>
+
+</body>
+</html>
